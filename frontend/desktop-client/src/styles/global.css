@@ -1,0 +1,547 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172b4d;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.painel {
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+    box-shadow: 0 8px 32px #0000000d;
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    background: #173b57;
+    color: white;
+    font-size: 48px;
+    border-radius: 12px;
+    margin: 0 auto 24px;
+    display: grid;
+    place-items: center;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.status {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 32px 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.indicador {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+.conectado {
+    background: #16a34a;
+}
+
+small {
+    color: #64748b;
+}
+
+footer {
+    margin-top: 32px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Login */
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.login {
+    padding: 32px;
+}
+
+.login form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-top: 24px;
+    gap: 10px;
+}
+
+.login h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.login label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login input,
+.login select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    color: #172b4d;
+}
+
+.login button {
+    background: #173b57;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 13px;
+    margin-top: 12px;
+}
+
+.mensagem-erro {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: #173b57;
+    color: white;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar button {
+    background: transparent;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 14px;
+    text-align: left;
+}
+
+.sidebar button:hover,
+.sidebar button.ativo {
+    background: #ffffff20;
+}
+
+.sidebar .sair {
+    margin-top: auto;
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+.topbar {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.status-banco {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.atalhos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.atalho {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 28px;
+    text-align: left;
+    color: #172b4d;
+}
+
+.atalho:hover {
+    border-color: #173b57;
+}
+
+.atalho h3 {
+    margin-bottom: 12px;
+}
+
+.pagina {
+    background: white;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+/* Pacientes e atendimentos */
+
+.busca-cpf {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.linha-busca {
+    display: flex;
+    gap: 12px;
+}
+
+.pagina label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pagina input,
+.pagina select,
+.pagina textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+    background: white;
+    color: #172b4d;
+}
+
+.pagina button {
+    background: #173b57;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.largura-total {
+    grid-column: 1 / -1;
+}
+
+.mensagem-sucesso {
+    background: #dcfce7;
+    color: #166534;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+/* Cadastro e atendimento */
+
+.paciente-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 24px;
+    margin: 20px 0;
+    background: #f8fafc;
+}
+
+.paciente-card h2 {
+    margin: 10px 0;
+}
+
+.paciente-card label {
+    color: #475569;
+}
+
+.paciente-card p {
+    margin-top: 6px;
+}
+
+.aviso {
+    padding: 18px;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.aviso p {
+    color: #92400e;
+    margin-top: 8px;
+}
+
+.abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 16px;
+}
+
+.abas button {
+    background: #e2e8f0;
+    color: #173b57;
+    padding: 10px 18px;
+}
+
+.abas button.ativa {
+    background: #173b57;
+    color: white;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.acoes .secundario {
+    background: #e2e8f0;
+    color: #173b57;
+}
+
+input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.historico-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.historico-card h3 {
+    margin-bottom: 8px;
+}
+
+.historico-card p {
+    margin: 5px 0;
+}
+
+.status-atendimento {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #173b57;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 5px;
+    margin-top: 8px;
+}
+
+.detalhes-atendimento {
+    width: 100%;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Registros do atendimento */
+
+.registros-clinicos {
+    margin: 24px 0;
+    padding: 24px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.registros-clinicos h2 {
+    margin-bottom: 12px;
+}
+
+.registros-clinicos h3 {
+    margin: 24px 0 12px;
+}
+
+.registros-clinicos fieldset {
+    border: none;
+    min-width: 0;
+}
+
+.registro-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.registro-item p {
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+.finalizacao {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 24px;
+    padding-top: 24px;
+}
+
+.finalizacao p {
+    margin-bottom: 16px;
+}
+
+/* Controle de conexao */
+
+.controle-conexao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.controle-conexao button {
+    background: #173b57;
+    color: white;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.modo-online {
+    color: #15803d;
+    background: #dcfce7;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.modo-offline {
+    color: #92400e;
+    background: #fef3c7;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.topbar {
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Sincronizacao */
+
+.sync-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.sync-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.sync-card h2 {
+    color: #173b57;
+    font-size: 32px;
+    margin-top: 12px;
+}

@@ -1,0 +1,62 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+build/
+target/
+
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+*.db
+*.sqlite
+*.sqlite3
+
+*.log
+logs/
+storage/
+uploads/
+
+*.pem
+*.key
+
+.vscode/
+.idea/
+
+# Backups
+*.bak
+*.backup
+*.old
+*.tmp
+
+# SQLite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+
+# Certificados e credenciais
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Documentos gerados
+*.pdf
+
+# Electron
+out/
+release/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivo criado acidentalmente
+/e schemas and JWT authentication service"

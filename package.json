@@ -1,0 +1,19 @@
+{
+    "name": "medicalfield",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Sistema de prontuario medico de emergencia",
+    "scripts": {
+        "setup": "bash scripts/setup.sh",
+        "start": "bash scripts/start.sh",
+        "dev": "npm start && npm run logs",
+        "stop": "sudo docker compose stop",
+        "restart": "npm run stop && npm start",
+        "status": "sudo docker compose ps",
+        "logs": "sudo docker compose logs -f",
+        "build": "sudo docker compose build",
+        "inspect": "bash scripts/inspect.sh",
+        "configure": "bash scripts/configure-env.sh",
+        "validate": "sudo docker compose config --quiet"
+    }
+}

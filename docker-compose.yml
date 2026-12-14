@@ -1,0 +1,200 @@
+services:
+
+  # =====================================
+  # POSTGRESQL
+  # =====================================
+
+  postgres:
+    image: postgres:17
+    container_name: medicalfield-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD}
+      PEOPLE_DB_PASSWORD: ${PEOPLE_DB_PASSWORD}
+      MEDICAL_DB_PASSWORD: ${MEDICAL_DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/postgresql:/docker-entrypoint-initdb.d:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+
+  # =====================================
+  # JAVA - AUTH SERVICE
+  # =====================================
+
+  auth-service:
+
+    build:
+      context: ./backend/auth-service
+
+    container_name: medicalfield-auth
+    restart: unless-stopped
+
+    user: "${MF_HOST_UID}:${MF_HOST_GID}"
+
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8081
+
+      AUTH_DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      AUTH_DB_USER: ${AUTH_DB_USER}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD}
+
+      JWT_PRIVATE_KEY: file:/run/medicalfield/private.pem
+      JWT_PUBLIC_KEY: file:/run/medicalfield/public.pem
+
+    volumes:
+      - ${MF_KEY_DIR}/private.pem:/run/medicalfield/private.pem:ro
+      - ${MF_KEY_DIR}/public.pem:/run/medicalfield/public.pem:ro
+
+    expose:
+      - "8081"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+  # =====================================
+  # NODE.JS - PEOPLE SERVICE
+  # =====================================
+
+  people-service:
+
+    build:
+      context: ./backend/people-service
+
+    container_name: medicalfield-people
+    restart: unless-stopped
+
+    environment:
+      NODE_ENV: production
+
+      PEOPLE_HOST: 0.0.0.0
+      PEOPLE_PORT: 8082
+
+      PEOPLE_DB_HOST: postgres
+      PEOPLE_DB_PORT: 5432
+      PEOPLE_DB_NAME: ${POSTGRES_DB}
+      PEOPLE_DB_USER: ${PEOPLE_DB_USER}
+      PEOPLE_DB_PASSWORD: ${PEOPLE_DB_PASSWORD}
+
+      JWT_ISSUER: medicalfield-auth
+      JWT_AUDIENCE: medicalfield-api
+      JWT_PUBLIC_KEY_PATH: /run/medicalfield/public.pem
+
+    volumes:
+      - ${MF_KEY_DIR}/public.pem:/run/medicalfield/public.pem:ro
+
+    expose:
+      - "8082"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+
+  # =====================================
+  # PYTHON - MEDICAL SERVICE
+  # =====================================
+
+  medical-service:
+
+    build:
+      context: ./backend/medical-service
+
+    container_name: medicalfield-medical
+    restart: unless-stopped
+
+    environment:
+      APP_ENV: production
+
+      MEDICAL_HOST: 0.0.0.0
+      MEDICAL_PORT: 8083
+
+      MEDICAL_DB_HOST: postgres
+      MEDICAL_DB_PORT: 5432
+      MEDICAL_DB_NAME: ${POSTGRES_DB}
+      MEDICAL_DB_USER: ${MEDICAL_DB_USER}
+      MEDICAL_DB_PASSWORD: ${MEDICAL_DB_PASSWORD}
+
+      JWT_ISSUER: medicalfield-auth
+      JWT_AUDIENCE: medicalfield-api
+      JWT_PUBLIC_KEY_PATH: /run/medicalfield/public.pem
+
+      AUTH_SERVICE_URL: http://auth-service:8081
+      PEOPLE_SERVICE_URL: http://people-service:8082
+
+      MEDICAL_STORAGE_PATH: /app/storage
+
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+
+    volumes:
+      - ${MF_KEY_DIR}/public.pem:/run/medicalfield/public.pem:ro
+      - medical_storage:/app/storage
+
+    expose:
+      - "8083"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+      auth-service:
+        condition: service_started
+
+      people-service:
+        condition: service_started
+
+
+  # =====================================
+  # REACT + NGINX - ADMIN PORTAL
+  # =====================================
+
+  admin-portal:
+
+    build:
+      context: ./frontend/admin-portal
+
+    container_name: medicalfield-admin
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-3000}:80"
+
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+    depends_on:
+      - auth-service
+      - people-service
+      - medical-service
+
+
+# =====================================
+# VOLUMES PERSISTENTES
+# =====================================
+
+volumes:
+  postgres_data:
+  medical_storage:
+
